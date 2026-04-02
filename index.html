@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hidden Heart Reveal</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="scene-backdrop" aria-hidden="true">
+      <div class="backdrop-glow glow-a"></div>
+      <div class="backdrop-glow glow-b"></div>
+      <div class="backdrop-orb orb-a"></div>
+      <div class="backdrop-orb orb-b"></div>
+    </div>
+
+    <canvas id="dustCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+    <canvas id="confettiCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <main class="experience" data-phase="heart">
+      <section class="hero-copy">
+        <span class="hero-eyebrow">A private reveal</span>
+        <h1>Every touch brings the story closer.</h1>
+        <p>Let the heart crack open, unfold the letter, and unlock the hidden memory.</p>
+      </section>
+
+      <section class="heart-stage" id="heartStage">
+        <div class="heart-core-glow" aria-hidden="true"></div>
+
+        <div class="heart-shell" id="heartShell">
+          <div class="impact-ring" id="impactRing" aria-hidden="true"></div>
+
+          <div class="hammer" id="hammer" aria-hidden="true">
+            <svg viewBox="0 0 140 140" role="presentation">
+              <defs>
+                <linearGradient id="hammerMetal" x1="0%" x2="100%">
+                  <stop offset="0%" stop-color="#f7d9c1"></stop>
+                  <stop offset="50%" stop-color="#fef6ed"></stop>
+                  <stop offset="100%" stop-color="#d6a887"></stop>
+                </linearGradient>
+                <linearGradient id="hammerWood" x1="0%" x2="100%">
+                  <stop offset="0%" stop-color="#6a2238"></stop>
+                  <stop offset="100%" stop-color="#2e0d1d"></stop>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-18 70 70)">
+                <rect x="74" y="18" width="24" height="86" rx="12" fill="url(#hammerWood)"></rect>
+                <rect x="32" y="64" width="78" height="30" rx="12" fill="url(#hammerMetal)"></rect>
+                <rect x="26" y="56" width="24" height="42" rx="12" fill="#ffb8cb"></rect>
+                <rect x="80" y="52" width="16" height="22" rx="8" fill="#ffe8f0" opacity="0.8"></rect>
+              </g>
+            </svg>
+          </div>
+
+          <div class="scroll-rail" id="scrollRail" aria-hidden="true">
+            <div class="scroll-paper" id="scrollPaper">
+              <div class="scroll-leading" id="scrollLeading">
+                <span class="scroll-seal" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" role="presentation">
+                    <circle cx="24" cy="24" r="22" fill="#8d1837"></circle>
+                    <path
+                      d="M24 13.5c-3.4-4.6-10.7-3.2-12.6 2.7c-1.7 5.4 2.1 10.7 6.6 14.1c2.4 1.8 4.8 3.6 6 5.9c1.2-2.3 3.6-4.1 6-5.9c4.5-3.4 8.3-8.7 6.6-14.1c-1.9-5.9-9.2-7.3-12.6-2.7z"
+                      fill="#ffdbe6"
+                    ></path>
+                  </svg>
+                </span>
+                <span class="scroll-name">Madiha</span>
+              </div>
+
+              <div class="scroll-message-mask" id="messageMask">
+                <p class="scroll-message" id="scrollMessage">
+                  To Madiha, you are the most beautiful part of my world, forever yours, Sharif
+                  <span class="inline-heart" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" role="presentation">
+                      <path
+                        d="M12 21.2c-.6 0-1.2-.2-1.7-.7l-5.2-4.7C2.4 13.2 1 10.8 1 8.1C1 4.6 3.8 2 7.2 2c1.9 0 3.8.8 5 2.2C13.4 2.8 15.3 2 17.2 2C20.6 2 23.4 4.6 23.4 8.1c0 2.7-1.4 5.1-4.1 7.7l-5.2 4.7c-.5.5-1.1.7-1.7.7z"
+                        fill="currentColor"
+                      ></path>
+                    </svg>
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <button class="lock-trigger" id="lockTrigger" type="button" aria-label="Open passcode lock">
+              <span class="lock-trigger-icon" aria-hidden="true">
+                <svg viewBox="0 0 36 36" role="presentation">
+                  <path
+                    d="M26 15h-1V11c0-4-3-7-7-7s-7 3-7 7v4h-1c-2.2 0-4 1.8-4 4v9c0 2.2 1.8 4 4 4h16c2.2 0 4-1.8 4-4v-9c0-2.2-1.8-4-4-4zm-8 10.5c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5S19.4 25.5 18 25.5zm3-10.5h-6V11c0-1.7 1.3-3 3-3s3 1.3 3 3v4z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+              </span>
+              <span class="lock-trigger-label">Unlock</span>
+            </button>
+          </div>
+
+          <div class="heart-assembly" id="heartAssembly" role="button" tabindex="0" aria-label="Tap the heart">
+            <svg class="heart-svg" viewBox="0 0 512 480" role="presentation">
+              <defs>
+                <path
+                  id="heartPath"
+                  d="M256 446c-27-20-140-96-179-198C31 144 102 51 184 51c37 0 60 17 72 43c12-26 35-43 72-43c82 0 153 93 107 197C396 350 283 426 256 446z"
+                ></path>
+                <linearGradient id="heartSurface" gradientUnits="userSpaceOnUse" x1="110" y1="54" x2="404" y2="430">
+                  <stop offset="0%" stop-color="#ffbdd0"></stop>
+                  <stop offset="28%" stop-color="#ff7ca1"></stop>
+                  <stop offset="58%" stop-color="#f64072"></stop>
+                  <stop offset="100%" stop-color="#b01545"></stop>
+                </linearGradient>
+                <radialGradient id="heartLift" gradientUnits="userSpaceOnUse" cx="192" cy="132" r="214">
+                  <stop offset="0%" stop-color="#fff3f8" stop-opacity="0.65"></stop>
+                  <stop offset="42%" stop-color="#ffd6e2" stop-opacity="0.18"></stop>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+                </linearGradient>
+                <linearGradient id="heartGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0f5" stop-opacity="0.9"></stop>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+                </linearGradient>
+                <filter id="heartShadow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="34" stdDeviation="28" flood-color="#2b0612" flood-opacity="0.55"></feDropShadow>
+                </filter>
+                <clipPath id="leftClip">
+                  <rect x="0" y="0" width="260" height="480"></rect>
+                </clipPath>
+                <clipPath id="rightClip">
+                  <rect x="252" y="0" width="260" height="480"></rect>
+                </clipPath>
+              </defs>
+
+              <use href="#heartPath" class="heart-shadow" filter="url(#heartShadow)"></use>
+
+              <g class="heart-left-group" id="heartLeftGroup">
+                <g clip-path="url(#leftClip)">
+                  <use href="#heartPath" class="heart-left-fill"></use>
+                  <use href="#heartPath" fill="url(#heartLift)" opacity="0.4"></use>
+                  <ellipse cx="194" cy="151" rx="108" ry="80" fill="url(#heartGloss)" opacity="0.44"></ellipse>
+                  <use href="#heartPath" class="heart-specular left"></use>
+                </g>
+              </g>
+
+              <g class="heart-right-group" id="heartRightGroup">
+                <g clip-path="url(#rightClip)">
+                  <use href="#heartPath" class="heart-right-fill"></use>
+                  <use href="#heartPath" fill="url(#heartLift)" opacity="0.22"></use>
+                  <ellipse cx="332" cy="142" rx="96" ry="72" fill="url(#heartGloss)" opacity="0.36"></ellipse>
+                  <use href="#heartPath" class="heart-specular right"></use>
+                </g>
+              </g>
+
+              <use href="#heartPath" class="heart-outline"></use>
+
+              <g class="crack-layer" data-stage="1">
+                <path d="M248 104c-6 16-7 37 7 62c-15 19-18 40-7 59"></path>
+                <path d="M255 167c-20 8-31 27-33 51"></path>
+              </g>
+
+              <g class="crack-layer" data-stage="2">
+                <path d="M248 225c-28 22-37 53-24 88"></path>
+                <path d="M232 265c-17 8-28 20-33 39"></path>
+              </g>
+
+              <g class="crack-layer" data-stage="3">
+                <path d="M258 194c18 10 28 29 31 55"></path>
+                <path d="M288 250c24 18 33 42 25 71"></path>
+              </g>
+
+              <g class="crack-layer" data-stage="4">
+                <path d="M221 312c17 8 24 28 17 54"></path>
+                <path d="M308 317c-13 17-15 37-7 58"></path>
+                <path d="M244 364c5 17 3 32-8 47"></path>
+              </g>
+
+              <rect class="heart-right-hit" id="dragHandle" x="238" y="64" width="224" height="346" rx="110" ry="110"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <div class="status-bar" id="statusBar" aria-live="polite">Tap the heart to begin</div>
+      </section>
+    </main>
+
+    <section class="lock-modal" id="lockModal" aria-hidden="true">
+      <div class="lock-modal-backdrop" id="lockModalBackdrop"></div>
+      <div class="lock-panel" id="lockPanel">
+        <button class="lock-close" id="lockClose" type="button" aria-label="Close passcode panel">
+          <svg viewBox="0 0 24 24" role="presentation">
+            <path
+              d="M6.7 5.3L12 10.6l5.3-5.3l1.4 1.4L13.4 12l5.3 5.3l-1.4 1.4L12 13.4l-5.3 5.3l-1.4-1.4L10.6 12L5.3 6.7z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 52 52" role="presentation">
+            <path
+              d="M37 22h-2v-5c0-5-4-9-9-9s-9 4-9 9v5h-2c-3.3 0-6 2.7-6 6v11c0 3.3 2.7 6 6 6h22c3.3 0 6-2.7 6-6V28c0-3.3-2.7-6-6-6zm-11 13.2c-2 0-3.7-1.6-3.7-3.7c0-2 1.7-3.6 3.7-3.6s3.7 1.6 3.7 3.6c0 2.1-1.7 3.7-3.7 3.7zm4.7-13.2H21.3v-5c0-2.6 2.1-4.7 4.7-4.7s4.7 2.1 4.7 4.7v5z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </div>
+
+        <span class="lock-panel-eyebrow">Passcode lock</span>
+        <h2>Enter the six-digit code</h2>
+        <p class="lock-panel-copy">The memory opens only when the right number is entered.</p>
+
+        <div class="pin-display" id="pinDisplay" aria-label="Passcode display">
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+        </div>
+
+        <div class="pin-keypad" id="pinKeypad">
+          <button class="pin-key" type="button" data-value="1">1</button>
+          <button class="pin-key" type="button" data-value="2">2</button>
+          <button class="pin-key" type="button" data-value="3">3</button>
+          <button class="pin-key" type="button" data-value="4">4</button>
+          <button class="pin-key" type="button" data-value="5">5</button>
+          <button class="pin-key" type="button" data-value="6">6</button>
+          <button class="pin-key" type="button" data-value="7">7</button>
+          <button class="pin-key" type="button" data-value="8">8</button>
+          <button class="pin-key" type="button" data-value="9">9</button>
+          <button class="pin-key pin-key-action" type="button" data-action="clear">Clear</button>
+          <button class="pin-key" type="button" data-value="0">0</button>
+          <button class="pin-key pin-key-action" type="button" data-action="delete">Delete</button>
+        </div>
+
+        <p class="pin-helper" id="pinHelper">Each digit lands with sound. The panel checks automatically after six numbers.</p>
+      </div>
+    </section>
+
+    <section class="cinematic-overlay" id="cinematicOverlay" aria-hidden="true">
+      <div class="cinematic-bloom"></div>
+      <div class="cinematic-grid"></div>
+      <div class="cinematic-ring ring-a"></div>
+      <div class="cinematic-ring ring-b"></div>
+      <div class="cinematic-orbit orbit-a"></div>
+      <div class="cinematic-orbit orbit-b"></div>
+      <div class="cinematic-orbit orbit-c"></div>
+
+      <div class="cinematic-heartline">
+        <svg viewBox="0 0 240 220" role="presentation">
+          <path
+            d="M120 204c-12-9-65-44-82-91C17 66 51 23 88 23c17 0 28 8 32 19c5-11 16-19 32-19c38 0 72 43 51 90c-17 47-70 82-83 91z"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="cinematic-photo-seed" id="cinematicPhotoSeed"></div>
+
+      <div class="cinematic-copy">
+        <span class="cinematic-eyebrow">Unlocked</span>
+        <h2>The memory is opening softly.</h2>
+        <p>Give it a few seconds. The reveal is building toward the final frame.</p>
+      </div>
+    </section>
+
+    <section class="final-stage" id="finalStage" aria-hidden="true">
+      <div class="final-photo-wrap">
+        <img id="finalPhoto" alt="A hidden romantic memory" loading="lazy" />
+      </div>
+      <div class="final-overlay"></div>
+      <div class="final-sheen"></div>
+      <div class="final-caption">
+        <span class="final-caption-eyebrow">Kept close</span>
+        <h2>Some memories deserve their own celebration.</h2>
+      </div>
+
+      <div class="final-question" id="finalQuestion" aria-hidden="true">
+        <div class="final-question-card">
+          <span class="final-question-eyebrow">One more question</span>
+          <h3>Do you love me?</h3>
+          <p>The right answer feels very obvious here.</p>
+
+          <div class="final-question-actions" id="questionActions">
+            <button class="question-btn question-btn-yes" id="yesButton" type="button">Yes</button>
+            <button class="question-btn question-btn-no" id="noButton" type="button">No</button>
+          </div>
+
+          <p class="final-question-answer" id="questionAnswer">I knew it 😁</p>
+        </div>
+      </div>
+    </section>
+
+    <audio id="crackAudio" src="assets/crack.mp3" preload="auto"></audio>
+    <audio id="paperAudio" src="assets/paper.mp3" preload="auto" loop></audio>
+    <audio id="celebrationAudio" src="assets/celebration.mp3" preload="auto"></audio>
+    <audio id="dialogueAudio" src="assets/dialogue.mp3" preload="auto"></audio>
+    <audio id="keypadAudio" src="assets/keypad.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
